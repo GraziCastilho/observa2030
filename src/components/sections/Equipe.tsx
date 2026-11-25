@@ -26,13 +26,13 @@ function Card({ m }: { m: Membro }) {
       {m.formacao && (
         <div className="mt-4 w-full text-left">
           <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Formação</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">{m.formacao}</p>
+          <p className="mt-1 text-sm leading-relaxed text-justify text-foreground">{m.formacao}</p>
         </div>
       )}
       {m.atuacao && (
         <div className="mt-3 w-full text-left">
           <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Atuação</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">{m.atuacao}</p>
+          <p className="mt-1 text-sm leading-relaxed text-justify text-foreground">{m.atuacao}</p>
         </div>
       )}
       {m.lattes_url && (

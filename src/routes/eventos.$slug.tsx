@@ -123,7 +123,7 @@ function EventoPage() {
             {data.evento.descricao && (
               <div className="mt-8 space-y-4">
                 {data.evento.descricao.split(/\n+/).map((p, i) => (
-                  <p key={i} className="leading-relaxed text-foreground">
+                  <p key={i} className="leading-relaxed text-justify text-foreground">
                     {p}
                   </p>
                 ))}

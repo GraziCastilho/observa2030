@@ -14,14 +14,6 @@ import {
   CINCO_PS,
   CINCO_PS_PROGRAMA,
   CINCO_PS_TOTAL,
-  CONCORDANCIA,
-  CONC_DIRETA,
-  CONC_DIRETA_TOTAL,
-  CONC_INDIRETA,
-  CONC_INDIRETA_TOTAL,
-  CONC_GERAL,
-  CONC_GERAL_TOTAL,
-  type LinhaConcDir,
 } from "@/data/dissertacoesPanorama";
 
 const TITLE = "Dissertações da Uergs — Panorama Geral | Observa 2030";
@@ -53,7 +45,6 @@ const odsNome = (n: number) => ODS_17.find((o) => o.n === n)?.nome ?? `ODS ${n}`
 // Cores de série
 const C_DIRETA = "#19486A";
 const C_INDIRETA = "#FD6925";
-const C_GERAL = "#4C9F38";
 
 // Ícone representativo de cada um dos 5 Ps da Sustentabilidade
 const PS_ICON: Record<string, LucideIcon> = {
@@ -66,7 +57,6 @@ const PS_ICON: Record<string, LucideIcon> = {
 
 const TICKS_100 = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
 const TICKS_60 = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
-const TICKS_20 = [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2];
 
 function PanoramaPage() {
   // ── dados dos gráficos ──
@@ -100,11 +90,6 @@ function PanoramaPage() {
     };
   });
 
-  // Gráfico 5 — Concordância positiva por programa
-  const gConc: Grupo[] = PROGRAMAS.map((p) => ({
-    label: p.sigla,
-    valores: [p.concordanciaPositiva.direta, p.concordanciaPositiva.indireta, p.concordanciaPositiva.geral],
-  }));
 
   return (
     <SiteLayout>
@@ -121,27 +106,29 @@ function PanoramaPage() {
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-justify text-muted-foreground">
           <p>
             Com o objetivo de compreender as relações entre a produção científica dos Programas de Pós-Graduação da
-            Uergs e os Objetivos de Desenvolvimento Sustentável (ODS), o Projeto Observa 2030 realizou um levantamento e
-            uma análise das dissertações desenvolvidas nos cinco programas da Universidade.
+            Universidade Estadual do Rio Grande do Sul (Uergs) e os Objetivos de Desenvolvimento Sustentável (ODS), o
+            Projeto Observa 2030 realizou um levantamento e uma análise das dissertações desenvolvidas nos cinco
+            programas de pós-graduação da Universidade.
           </p>
           <p>
-            O levantamento compreende 254 dissertações, examinadas a partir de duas abordagens complementares: a análise
-            computacional realizada pelo software ImpactoSociedade® e a validação qualitativa manual, fundamentada na
-            análise dos conteúdos das pesquisas e na identificação de possíveis relações com as metas da Agenda 2030.
+            O levantamento compreendeu 254 dissertações, submetidas a uma avaliação qualitativa manual, fundamentada na
+            análise dos conteúdos das pesquisas e na identificação de suas relações com os objetivos e as metas da
+            Agenda 2030.
           </p>
           <p>
-            A combinação dessas abordagens permitiu identificar relações diretas e indiretas entre as dissertações e os
-            ODS, bem como comparar os resultados obtidos pelos diferentes procedimentos de análise.
+            Essa abordagem permitiu identificar relações diretas e indiretas entre as temáticas investigadas nas
+            dissertações e os ODS, possibilitando compreender a contribuição potencial da produção científica da
+            Universidade para o desenvolvimento sustentável.
           </p>
           <p>
             Nesta seção, são apresentados gráficos, tabelas e indicadores que permitem visualizar a distribuição das
-            dissertações entre os programas, identificar os ODS mais recorrentes e examinar as diferenças e semelhanças
-            entre os resultados computacionais e a validação manual.
+            dissertações entre os programas, identificar os ODS mais recorrentes e examinar as principais relações
+            temáticas entre as pesquisas desenvolvidas e a Agenda 2030.
           </p>
           <p>
-            Os indicadores apresentados representam relações de aderência temática, científica e potencial das pesquisas
-            aos ODS, não constituindo, necessariamente, evidências de impactos sociais, ambientais ou econômicos
-            efetivamente produzidos.
+            Ressalta-se que os indicadores apresentados representam relações de aderência temática e científica das
+            pesquisas aos ODS, não constituindo, necessariamente, evidências de impactos sociais, ambientais ou
+            econômicos efetivamente produzidos.
           </p>
         </div>
 
@@ -163,7 +150,7 @@ function PanoramaPage() {
         <p className="text-[1.0625rem] text-justify leading-relaxed text-muted-foreground">
           A tabela a seguir apresenta a distribuição das dissertações analisadas entre os cinco Programas de
           Pós-Graduação da Uergs, destacando a quantidade e o percentual de trabalhos com relações diretas e indiretas
-          aos Objetivos de Desenvolvimento Sustentável (ODS), conforme a validação qualitativa manual.
+          aos Objetivos de Desenvolvimento Sustentável (ODS), conforme a avaliação qualitativa manual.
         </p>
 
         {/* Tabela 01 — Panorama por programa */}
@@ -249,7 +236,7 @@ function PanoramaPage() {
 
         {/* Tabela 02 — 17 ODS × 5 programas */}
         <Quadro
-          titulo="Aderência direta aos 17 ODS — validação manual"
+          titulo="Aderência direta aos 17 ODS — avaliação manual"
           nota="Frequência de dissertações (uma vez por ODS) e percentual sobre o total do PPG. A soma dos percentuais pode ultrapassar 100%."
         >
           <table className="w-full min-w-[720px] border-collapse text-sm">
@@ -382,7 +369,7 @@ function PanoramaPage() {
         {/* Tabela 03 — 5 Ps por programa */}
         <Quadro
           titulo="Aderência direta aos 5 Ps da Sustentabilidade | Uergs"
-          nota="Base: validação manual. Cada dissertação é contada uma única vez por P. Percentuais não são mutuamente excludentes."
+          nota="Base: avaliação manual. Cada dissertação é contada uma única vez por P. Percentuais não são mutuamente excludentes."
         >
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
@@ -476,121 +463,6 @@ function PanoramaPage() {
           diferentes dimensões da sustentabilidade.
         </P>
 
-        {/* ═══════════ 5. COMPARAÇÃO SOFTWARE × MANUAL ═══════════ */}
-        <SecTitle>Comparação entre o software ImpactoSociedade® e a validação manual</SecTitle>
-        <P>
-          A comparação entre o software ImpactoSociedade® e a validação qualitativa manual permite avaliar o grau de
-          concordância entre as classificações produzidas pelas duas abordagens. Foram considerados indicadores de
-          concordância simples, concordância positiva e o coeficiente Kappa de Cohen, possibilitando identificar tanto
-          as coincidências quanto as divergências entre os métodos.
-        </P>
-
-        {/* Resumo institucional (3 cards) */}
-        <div className="mt-6 grid gap-5 sm:grid-cols-3">
-          <StatConc titulo="Aderência direta" sub="concordância das classificações diretas" c={CONCORDANCIA.direta} />
-          <StatConc titulo="Aderência indireta" sub="concordância das classificações indiretas" c={CONCORDANCIA.indireta} />
-          <StatConc titulo="Classificação geral" sub="3 classes: ausente / direta / indireta" c={CONCORDANCIA.geral} />
-        </div>
-
-        {/* Tabela 4A — diretas */}
-        <TabelaConc
-          titulo="Concordância das classificações diretas"
-          linhas={CONC_DIRETA}
-          total={CONC_DIRETA_TOTAL}
-        />
-        <P>
-          Na tabela acima, a análise das relações diretas apresentou concordância simples de 91,52%, mas concordância
-          positiva de apenas 5,67%, com coeficiente Kappa de 0,070. Essa diferença demonstra que a elevada concordância
-          simples decorre principalmente das situações em que ambos os métodos não identificaram relações diretas,
-          enquanto as associações efetivamente identificadas apresentaram baixa correspondência. O resultado evidencia
-          diferenças importantes entre a classificação computacional e a interpretação qualitativa das dissertações.
-        </P>
-
-        {/* Tabela 4B — indiretas */}
-        <TabelaConc
-          titulo="Concordância das classificações indiretas"
-          linhas={CONC_INDIRETA}
-          total={CONC_INDIRETA_TOTAL}
-        />
-        <P>
-          Para as relações indiretas (tabela acima), a concordância simples foi de 85,46%, enquanto a concordância
-          positiva atingiu 5,85%, com Kappa de 0,056. O software identificou um número expressivo de associações
-          indiretas não confirmadas pela validação manual, demonstrando diferenças entre os critérios computacionais e
-          a interpretação contextual das pesquisas. Esse resultado reforça a importância da avaliação qualitativa para
-          examinar a pertinência das associações sugeridas automaticamente.
-        </P>
-
-        {/* Tabela 4C — geral */}
-        <Quadro titulo="Concordância geral — três classes: ausente / direta / indireta">
-          <table className="w-full min-w-[720px] border-collapse text-sm">
-            <thead>
-              <tr className="border-b bg-muted/40 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                <th className="px-4 py-3 text-left">PPG</th>
-                <th className="px-3 py-3 text-center">Pares comparáveis</th>
-                <th className="px-3 py-3 text-center">Mesma classificação</th>
-                <th className="px-3 py-3 text-center">Concordância simples</th>
-                <th className="px-3 py-3 text-center">Concordância positiva</th>
-                <th className="px-3 py-3 text-center">Concordância esperada (Pe)</th>
-                <th className="px-3 py-3 text-center">Kappa de Cohen</th>
-                <th className="px-3 py-3 text-center">Divergências (n)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CONC_GERAL.map((r, ri) => (
-                <tr key={r.ppg} className={`border-b ${ri % 2 ? "bg-muted/20" : ""}`}>
-                  <th className="px-4 py-2.5 text-left font-extrabold text-foreground">{r.ppg}</th>
-                  <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{num(r.pares)}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{num(r.mesmaClasse)}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums font-semibold text-foreground">{pct2(r.simples)}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{pct2(r.positiva)}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{pct2(r.esperada)}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums font-semibold text-foreground">{r.kappa.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{num(r.divergencias)}</td>
-                </tr>
-              ))}
-              <tr className="bg-foreground text-background">
-                <th className="px-4 py-3 text-left font-extrabold">{CONC_GERAL_TOTAL.ppg}</th>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{num(CONC_GERAL_TOTAL.pares)}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{num(CONC_GERAL_TOTAL.mesmaClasse)}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2(CONC_GERAL_TOTAL.simples)}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2(CONC_GERAL_TOTAL.positiva)}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2(CONC_GERAL_TOTAL.esperada)}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{CONC_GERAL_TOTAL.kappa.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</td>
-                <td className="px-3 py-3 text-center tabular-nums font-bold">{num(CONC_GERAL_TOTAL.divergencias)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </Quadro>
-        <P>
-          Considerando conjuntamente as classificações direta, indireta e ausência de relação, a concordância geral
-          (tabela acima) foi de 79,37%, enquanto a concordância positiva alcançou 6,41%, com Kappa de 0,125. Esses
-          indicadores demonstram que, apesar da coincidência em parte expressiva das classificações, permanece uma baixa
-          correspondência entre as relações positivas efetivamente identificadas pelos dois métodos, reforçando suas
-          diferenças de interpretação.
-        </P>
-
-        {/* Gráfico 5 — Concordância positiva por programa */}
-        <div className="mt-8">
-          <PanoramaChart
-            titulo="Concordância Positiva (software Impacto Sociedade × Validação Manual) por PPG da Uergs"
-            series={[{ label: "Direta", cor: C_DIRETA }, { label: "Indireta", cor: C_INDIRETA }, { label: "Geral", cor: C_GERAL }]}
-            grupos={gConc}
-            ticks={TICKS_20}
-            altura={300}
-            minWidth={620}
-            casasDecimais={2}
-          />
-        </div>
-
-        <P>
-          No gráfico acima, a concordância positiva apresentou valores relativamente baixos em todos os programas,
-          evidenciando diferenças entre as classificações computacionais e a validação manual. O PPGSCBIO apresentou os
-          maiores percentuais de concordância positiva nas relações diretas (17,65%) e na classificação geral (11,90%),
-          enquanto o PPGAS apresentou a maior concordância nas relações indiretas (8,28%). De modo geral, os resultados
-          demonstram a importância de complementar as análises automatizadas com procedimentos de validação qualitativa,
-          especialmente quando se busca identificar relações fundamentadas entre a produção científica e as metas dos ODS.
-        </P>
-
         {/* ═══════════ METODOLOGIA ═══════════ */}
         <Metodologia />
 
@@ -658,85 +530,6 @@ function Quadro({ titulo, nota, children }: { titulo: string; nota?: string; chi
   );
 }
 
-function TabelaConc({ titulo, linhas, total }: { titulo: string; linhas: LinhaConcDir[]; total: LinhaConcDir }) {
-  const pct2l = (v: number) => `${(v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-  const k = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-  return (
-    <Quadro titulo={titulo}>
-      <table className="w-full min-w-[860px] border-collapse text-sm">
-        <thead>
-          <tr className="border-b bg-muted/40 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            <th className="px-4 py-3 text-left">PPG</th>
-            <th className="px-3 py-3 text-center">Positivas em ambos</th>
-            <th className="px-3 py-3 text-center">Somente software</th>
-            <th className="px-3 py-3 text-center">Somente manual</th>
-            <th className="px-3 py-3 text-center">União positiva</th>
-            <th className="px-3 py-3 text-center">Concordância simples</th>
-            <th className="px-3 py-3 text-center">Concordância positiva</th>
-            <th className="px-3 py-3 text-center">Kappa de Cohen</th>
-            <th className="px-3 py-3 text-center">Taxa manual</th>
-            <th className="px-3 py-3 text-center">Taxa software</th>
-            <th className="px-3 py-3 text-center">Pares comparáveis</th>
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.map((r, ri) => (
-            <tr key={r.ppg} className={`border-b ${ri % 2 ? "bg-muted/20" : ""}`}>
-              <th className="px-4 py-2.5 text-left font-extrabold text-foreground">{r.ppg}</th>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{r.posAmbos}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{r.soSoftware}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{r.soManual}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{r.uniaoPositiva}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums font-semibold text-foreground">{pct2l(r.simples)}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{pct2l(r.positiva)}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{k(r.kappa)}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{pct2l(r.taxaManual)}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{pct2l(r.taxaSoftware)}</td>
-              <td className="px-3 py-2.5 text-center tabular-nums text-foreground">{num(r.pares)}</td>
-            </tr>
-          ))}
-          <tr className="bg-foreground text-background">
-            <th className="px-4 py-3 text-left font-extrabold">{total.ppg}</th>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{total.posAmbos}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{total.soSoftware}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{total.soManual}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{total.uniaoPositiva}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2l(total.simples)}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2l(total.positiva)}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{k(total.kappa)}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2l(total.taxaManual)}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{pct2l(total.taxaSoftware)}</td>
-            <td className="px-3 py-3 text-center tabular-nums font-bold">{num(total.pares)}</td>
-          </tr>
-        </tbody>
-      </table>
-    </Quadro>
-  );
-}
-
-function StatConc({ titulo, sub, c }: { titulo: string; sub: string; c: { simples: number; positiva: number; kappa: number } }) {
-  return (
-    <article className="rounded-2xl border bg-card p-6 shadow-sm">
-      <h3 className="font-bold text-foreground">{titulo}</h3>
-      <p className="mt-1 text-xs text-muted-foreground">{sub}</p>
-      <dl className="mt-4 space-y-2 text-sm">
-        <div className="flex items-center justify-between">
-          <dt className="text-muted-foreground">Concordância simples</dt>
-          <dd className="font-semibold text-foreground">{pct2(c.simples)}</dd>
-        </div>
-        <div className="flex items-center justify-between">
-          <dt className="text-muted-foreground">Concordância positiva</dt>
-          <dd className="font-semibold text-foreground">{pct2(c.positiva)}</dd>
-        </div>
-        <div className="flex items-center justify-between border-t pt-2">
-          <dt className="text-muted-foreground">Kappa de Cohen</dt>
-          <dd className="font-semibold text-foreground">{c.kappa.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</dd>
-        </div>
-      </dl>
-    </article>
-  );
-}
-
 // Fórmula em forma de fração: rótulo = (numerador / denominador) × 100
 function Formula({ rotulo, num: numer, den, mult = "× 100", kappa = false }: { rotulo: string; num: string; den: string; mult?: string; kappa?: boolean }) {
   return (
@@ -758,392 +551,243 @@ function Metodologia() {
     <section className="mt-16">
       <h2 className="scroll-mt-20 border-b pb-4 text-3xl font-bold tracking-tight text-foreground text-justify">Metodologia</h2>
       <p className="mt-6 font-semibold text-foreground">
-        Metodologia de análise da aderência das dissertações da Uergs aos ODS
+        Metodologia de avaliação da aderência das dissertações da Uergs aos ODS
       </p>
 
-      <div className="mt-4 space-y-4 leading-relaxed text-justify text-muted-foreground">
-        <p>
-          Para o mapeamento da aderência das dissertações aos Objetivos de Desenvolvimento Sustentável (ODS), foi
-          adotada uma abordagem metodológica quali-quantitativa, estruturada em duas etapas complementares: (i) análise
-          computacional, por meio do software Impacto Sociedade; e (ii) validação qualitativa manual, com apoio de
-          ferramentas de inteligência artificial (IA).
-        </p>
-        <p>
-          A base analisada compreende 254 dissertações, distribuídas entre cinco Programas de Pós-Graduação (PPGs) da
-          Uergs: PPGAS, PPGED, PPGCTA, PPGCSBIO e PPGSTEM. A unidade de análise corresponde a cada dissertação
-          individualmente considerada. Para isso, foram organizadas informações bibliográficas, títulos, resumos e
-          palavras-chave.
-        </p>
-      </div>
-
-      {/* 1 */}
-      <MetTitle>1 Primeira etapa: Análise computacional pelo software ImpactoSociedade®</MetTitle>
+      <MetTitle>1. Delineamento metodológico e base documental</MetTitle>
       <MetBody>
         <p>
-          A primeira etapa consistiu na utilização do sistema ImpactoSociedade®, ferramenta computacional destinada à
-          identificação de relações entre produções acadêmicas e os Objetivos de Desenvolvimento Sustentável.
+          Para mapear as relações entre a produção científica dos Programas de Pós-Graduação (PPGs) da Universidade
+          Estadual do Rio Grande do Sul (Uergs) e os Objetivos de Desenvolvimento Sustentável (ODS), adotou-se uma
+          abordagem quali-quantitativa, fundamentada na avaliação qualitativa manual das dissertações e na posterior
+          sistematização descritiva dos resultados. A análise considerou o conteúdo das pesquisas e sua correspondência
+          com os objetivos e as metas da Agenda 2030.
         </p>
         <p>
-          Conforme a metodologia apresentada por Gomes Junior et al. (2023), utilizada como referência neste
-          levantamento, o sistema emprega um algoritmo computacional que atribui valores numéricos de associação entre
-          os textos analisados e os ODS.
-        </p>
-        <p>
-          Os resultados são apresentados em uma escala decimal de 0 a 1, na qual os valores expressam o grau de
-          associação identificado pelo processamento computacional. Para a classificação dos resultados, foram
-          considerados os seguintes critérios:
-        </p>
-      </MetBody>
-      <div className="mt-4 overflow-hidden rounded-xl border">
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="bg-muted/50 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              <th className="px-4 py-2.5 text-left">Valor atribuído</th>
-              <th className="px-4 py-2.5 text-left">Classificação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="border-t"><td className="px-4 py-2.5 tabular-nums text-foreground">x = 1</td><td className="px-4 py-2.5 text-foreground">Aderência direta</td></tr>
-            <tr className="border-t bg-muted/20"><td className="px-4 py-2.5 tabular-nums text-foreground">0 &lt; x &lt; 1</td><td className="px-4 py-2.5 text-foreground">Aderência indireta</td></tr>
-            <tr className="border-t"><td className="px-4 py-2.5 tabular-nums text-foreground">x = 0</td><td className="px-4 py-2.5 text-foreground">Relação não identificada</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <MetBody>
-        <p>
-          A classificação direta representa a associação máxima segundo a escala adotada. Os valores intermediários
-          indicam relações classificadas como indiretas, enquanto o valor zero representa ausência de associação
-          identificada pelo software.
-        </p>
-        <p>
-          É importante destacar que esses valores expressam associação computacional, não constituindo medidas de
-          impacto social, ambiental ou econômico efetivamente produzido pelas pesquisas.
-        </p>
-        <p>
-          Após o processamento, os resultados foram organizados em planilhas individuais para cada PPG, preservando os
-          ODS identificados e suas respectivas pontuações. Esses dados foram mantidos integralmente para possibilitar
-          análises posteriores de comparação com a validação qualitativa manual.
+          A base documental compreendeu 254 dissertações, distribuídas entre cinco PPGs da Universidade: PPGAS, PPGED,
+          PPGCTA, PPGCSBIO e PPGSTEM. Cada dissertação constituiu uma unidade de análise, para a qual foram organizadas
+          informações bibliográficas, título, resumo e palavras-chave, além de outros elementos do texto acadêmico,
+          conforme a disponibilidade documental.
         </p>
       </MetBody>
 
-      {/* 2 */}
-      <MetTitle>2 Segunda etapa: Validação qualitativa manual da aderência aos ODS</MetTitle>
+      <MetTitle>2. Avaliação qualitativa manual da aderência aos ODS</MetTitle>
       <MetBody>
         <p>
-          A segunda etapa consistiu na realização de uma análise qualitativa individualizada das dissertações,
-          fundamentada nos 17 ODS oficiais e em suas 169 metas, conforme estabelecido pela Agenda 2030 (ONU, 2015).
+          A avaliação individualizada das dissertações foi orientada pelos 17 ODS e por suas 169 metas oficiais,
+          conforme estabelecido pela Agenda 2030 (ONU, 2015). As classificações foram atribuídas com base na
+          interpretação científica do conteúdo de cada pesquisa e na identificação de correspondências fundamentadas
+          com metas específicas dos ODS.
         </p>
-        <p>
-          Diferentemente da análise computacional, essa avaliação não utilizou os valores numéricos do Impacto Sociedade
-          para determinar a aderência. As classificações foram estabelecidas com base na interpretação científica do
-          conteúdo das dissertações e na correspondência entre suas contribuições e as metas específicas dos ODS.
-        </p>
-        <p>Foram examinados, conforme a disponibilidade documental, os seguintes elementos:</p>
+        <p>Foram examinados, conforme a disponibilidade das informações, os seguintes elementos:</p>
       </MetBody>
-      <MetList itens={[
-        "Título e resumo da dissertação;",
-        "Problema de pesquisa e objetivos;",
-        "Metodologia e procedimentos empregados;",
-        "Resultados e principais conclusões;",
-        "Possíveis aplicações científicas, tecnológicas, ambientais, econômicas e sociais;",
-        "Correspondência entre os resultados da pesquisa e as metas oficiais da Agenda 2030.",
-      ]} />
+      <MetList
+        itens={[
+          "Título, resumo e palavras-chave da dissertação;",
+          "Problema de pesquisa e objetivos;",
+          "Metodologia e procedimentos empregados;",
+          "Resultados e principais conclusões;",
+          "Possíveis aplicações científicas, tecnológicas, ambientais, econômicas e sociais;",
+          "Correspondência entre os resultados da pesquisa e as metas oficiais da Agenda 2030.",
+        ]}
+      />
       <MetBody>
         <p>
-          Quando necessário e disponível, o texto integral das dissertações foi consultado no Repositório Institucional
-          da Uergs, permitindo aprofundar a interpretação dos resultados e verificar informações não suficientemente
-          detalhadas nos resumos. Para os trabalhos com acesso restrito ou indisponíveis no repositório, a avaliação foi
-          limitada às informações documentais acessíveis, sem presumir resultados ou contribuições não demonstradas.
-        </p>
-      </MetBody>
-
-      {/* 3 */}
-      <MetTitle>3 Critérios de classificação</MetTitle>
-      <MetBody><p>A validação manual considerou três categorias de aderência.</p></MetBody>
-      <MetSub>a) Aderência direta</MetSub>
-      <MetBody>
-        <p>
-          Foi atribuída quando se identificou relação clara e fundamentada entre o objeto central, os objetivos, a
-          metodologia, os resultados ou as aplicações principais da dissertação e uma ou mais metas específicas dos ODS.
-          Nessa categoria, a contribuição relacionada à meta constitui parte substantiva do trabalho investigado.
-        </p>
-      </MetBody>
-      <MetSub>b) Aderência indireta</MetSub>
-      <MetBody>
-        <p>
-          Foi atribuída quando a dissertação apresentou contribuições secundárias, complementares ou potenciais para
-          determinada meta dos ODS, desde que sustentadas pelos objetivos, procedimentos ou resultados da pesquisa. Essa
-          classificação contempla estudos cujos conhecimentos podem subsidiar, futuramente, o desenvolvimento de
-          tecnologias, políticas públicas, estratégias de prevenção, práticas sustentáveis ou outras aplicações
-          relacionadas à Agenda 2030, mesmo quando tais aplicações não constituem o objetivo principal da investigação.
-        </p>
-        <p>
-          A identificação de uma relação indireta exige fundamentação científica. A simples proximidade entre a temática
-          da dissertação e um ODS não foi considerada evidência suficiente.
-        </p>
-      </MetBody>
-      <MetSub>c) Sem relação identificada</MetSub>
-      <MetBody>
-        <p>
-          Foi utilizada quando não foram encontradas evidências suficientes para estabelecer uma associação direta ou
-          indireta entre a dissertação e as metas analisadas. Essa classificação representa ausência de aderência
-          identificada segundo os critérios metodológicos utilizados, não significando necessariamente ausência de
-          relevância científica ou social da pesquisa.
+          Quando necessário e disponível, consultou-se o texto integral das dissertações no Repositório Institucional
+          da Uergs, a fim de aprofundar a interpretação dos resultados e conferir informações não suficientemente
+          detalhadas nos resumos. Para os trabalhos de acesso restrito ou não disponíveis no repositório, a avaliação
+          restringiu-se às informações documentais acessíveis, sem presumir resultados ou contribuições não
+          demonstradas.
         </p>
       </MetBody>
 
-      {/* 4 */}
-      <MetTitle>4 Identificação das metas específicas</MetTitle>
+      <MetSub>2.1 Critérios de classificação</MetSub>
       <MetBody>
         <p>
-          As classificações foram estabelecidas preferencialmente no nível das metas, e não apenas dos títulos gerais
-          dos ODS. Dessa forma, cada associação deveria apresentar a identificação do objetivo e da meta correspondente,
-          acompanhada de uma justificativa fundamentada no conteúdo da dissertação.
+          A avaliação manual adotou três categorias de aderência, definidas de acordo com a natureza e a consistência
+          das relações identificadas:
         </p>
         <p>
-          Uma mesma dissertação pôde apresentar relações com diferentes ODS, inclusive com classificações diretas para
-          determinados objetivos e indiretas para outros. Foram diferenciados os resultados efetivamente demonstrados
-          daqueles que indicavam apenas possibilidades de aplicação futura, evitando equiparar potencial científico ou
-          tecnológico a impactos concretamente comprovados.
+          a) Aderência direta. Foi atribuída quando se identificou uma relação clara e fundamentada entre o objeto
+          central, os objetivos, a metodologia, os resultados ou as aplicações principais da dissertação e uma ou mais
+          metas específicas dos ODS. Nessa categoria, a contribuição relacionada à meta constitui parte substantiva do
+          trabalho investigado.
         </p>
         <p>
-          Para assegurar a consistência das análises, os casos inicialmente classificados como sem relação foram
-          submetidos a reavaliações complementares, com aprofundamento da leitura dos trabalhos e reconsideração de
-          possíveis associações indiretas.
+          b) Aderência indireta. Foi atribuída quando a dissertação apresentou contribuições secundárias,
+          complementares ou potenciais para determinada meta dos ODS, desde que sustentadas por seus objetivos,
+          procedimentos ou resultados. Essa categoria contempla pesquisas cujos conhecimentos podem subsidiar
+          futuramente o desenvolvimento de tecnologias, políticas públicas, estratégias de prevenção, práticas
+          sustentáveis ou outras aplicações relacionadas à Agenda 2030, ainda que tais aplicações não constituam o
+          objetivo principal do estudo.
+        </p>
+        <p>
+          A atribuição de aderência indireta exigiu fundamentação científica; a simples proximidade entre o tema da
+          dissertação e um ODS não foi considerada evidência suficiente.
+        </p>
+        <p>
+          c) Sem relação identificada. Foi utilizada quando não foram encontradas evidências suficientes para
+          estabelecer associação direta ou indireta entre a dissertação e as metas examinadas. Essa classificação
+          indica ausência de aderência identificada segundo os critérios adotados, sem implicar falta de relevância
+          científica ou social da pesquisa.
         </p>
       </MetBody>
 
-      {/* 5 */}
-      <MetTitle>5 Utilização da inteligência artificial como ferramenta de apoio</MetTitle>
+      <MetSub>2.2 Identificação das metas e revisão das classificações</MetSub>
       <MetBody>
         <p>
-          Ferramentas de inteligência artificial generativa, incluindo o ChatGPT (OpenAI), foram utilizadas como
-          instrumentos de apoio à análise qualitativa das dissertações. Seu emprego envolveu atividades de organização e
-          interpretação das informações textuais, identificação preliminar de possíveis correspondências com os ODS,
-          localização de metas potencialmente relacionadas e elaboração de justificativas para as associações propostas.
+          As associações foram estabelecidas preferencialmente no nível das metas, e não apenas dos títulos gerais dos
+          ODS. Para cada relação identificada, registrou-se o ODS e a meta correspondente, acompanhados de justificativa
+          fundamentada no conteúdo da dissertação.
         </p>
         <p>
-          A IA também auxiliou na revisão de classificações inicialmente consideradas insuficientes, especialmente na
-          identificação de possíveis contribuições indiretas não evidenciadas na primeira avaliação.
+          Uma mesma dissertação pôde apresentar relações com diferentes ODS, inclusive aderência direta a determinados
+          objetivos e indireta a outros. Foram diferenciados os resultados efetivamente demonstrados daqueles que
+          expressavam possibilidades de aplicação futura, evitando equiparar potencial científico ou tecnológico a
+          impactos concretamente comprovados.
         </p>
         <p>
-          Entretanto, as sugestões produzidas pela inteligência artificial não foram consideradas classificações
-          definitivas ou evidências científicas por si só. As associações propostas foram submetidas à apreciação
-          crítica, considerando sua coerência com os objetivos, os resultados das dissertações e o conteúdo das metas
-          oficiais.
-        </p>
-        <p>
-          Assim, a inteligência artificial desempenhou uma função de apoio analítico e documental, enquanto a validação
-          qualitativa constituiu a referência interpretativa para a consolidação dos resultados institucionais. Esse
-          procedimento buscou combinar a capacidade de processamento e organização textual das ferramentas digitais com
-          a interpretação contextual e o julgamento científico necessários à classificação das pesquisas.
+          Como procedimento de verificação, os casos inicialmente classificados como sem relação identificada foram
+          reavaliados, com aprofundamento da leitura dos trabalhos e reconsideração de eventuais associações indiretas
+          sustentadas documentalmente.
         </p>
       </MetBody>
 
-      {/* 6 */}
-      <MetTitle>6 Sistematização e tratamento quantitativo dos dados</MetTitle>
+      <MetTitle>3. Utilização da inteligência artificial como ferramenta de apoio</MetTitle>
       <MetBody>
         <p>
-          Após as análises, os resultados foram organizados em planilhas eletrônicas individuais para cada PPG, contendo
-          os dados bibliográficos, os resultados computacionais e a validação manual. Posteriormente, foi elaborada uma
-          planilha consolidada, denominada “Panorama Geral”, destinada à produção de indicadores quantitativos e à
-          comparação dos resultados entre os programas.
+          Ferramentas de inteligência artificial generativa, incluindo o ChatGPT (OpenAI), foram empregadas
+          exclusivamente como apoio à avaliação qualitativa manual. Sua utilização envolveu a organização e a
+          interpretação preliminar de informações textuais, a identificação de possíveis correspondências com os ODS, a
+          localização de metas potencialmente relacionadas e o auxílio na elaboração de justificativas para as
+          associações propostas.
         </p>
         <p>
-          Para as análises institucionais, foram considerados exclusivamente os 17 ODS oficiais da ONU. Eventuais
-          classificações referentes a objetivos adicionais foram preservadas nos registros de origem, mas não integraram
-          os cálculos do panorama dos 17 ODS.
+          A IA também auxiliou na revisão de classificações consideradas inicialmente insuficientes, especialmente na
+          investigação de possíveis contribuições indiretas não identificadas na primeira leitura.
+        </p>
+        <p>
+          As sugestões geradas por essas ferramentas não foram tratadas como classificações definitivas nem como
+          evidências científicas autônomas. Cada associação foi submetida à apreciação crítica, considerando a
+          coerência com os objetivos, os métodos e os resultados da dissertação, bem como com o conteúdo das metas
+          oficiais. Desse modo, a decisão de classificação permaneceu fundamentada na avaliação manual e no julgamento
+          científico do conteúdo documental.
         </p>
       </MetBody>
-      <MetSub>6.1 Percentual de dissertações com aderência direta e indireta</MetSub>
+
+      <MetTitle>4. Sistematização e tratamento quantitativo dos dados</MetTitle>
       <MetBody>
         <p>
-          Para cada PPG, foi calculado o percentual de dissertações com pelo menos uma relação direta, utilizando a
+          Concluída a avaliação qualitativa, os resultados foram organizados em planilhas eletrônicas individuais para
+          cada PPG, reunindo as informações bibliográficas e os registros da classificação manual. Posteriormente, foi
+          elaborada uma planilha consolidada, denominada “Panorama Geral”, destinada ao cálculo de indicadores
+          quantitativos e à comparação dos resultados entre os programas.
+        </p>
+        <p>
+          Para o panorama institucional, foram considerados exclusivamente os 17 ODS oficiais da ONU. As análises
+          quantitativas basearam-se em frequências absolutas e relativas, respeitando a identificação individual de
+          cada dissertação e a possibilidade de associação de um mesmo trabalho a mais de um ODS.
+        </p>
+      </MetBody>
+
+      <MetSub>4.1 Percentual de dissertações com aderência direta e indireta</MetSub>
+      <MetBody>
+        <p>
+          Para cada PPG, calculou-se o percentual de dissertações com pelo menos uma relação direta, por meio da
           seguinte expressão:
         </p>
       </MetBody>
-      <Formula rotulo="Aderência direta (%)" num="Nº de dissertações com pelo menos uma relação direta" den="Nº total de dissertações do PPG" />
-      <MetBody><p>O mesmo procedimento foi aplicado às relações às aderências indiretas:</p></MetBody>
-      <Formula rotulo="Aderência indireta (%)" num="Nº de dissertações com pelo menos uma relação indireta" den="Nº total de dissertações do PPG" />
-      <MetBody><p>Observações:</p></MetBody>
-      <MetList itens={[
-        "O percentual de dissertações sem relação identificada foi calculado considerando os trabalhos que não apresentaram nenhuma associação direta ou indireta com os 17 ODS;",
-        "Uma dissertação pôde integrar simultaneamente as categorias direta e indireta. Por esse motivo, os percentuais dessas categorias não são mutuamente excludentes e sua soma pode ultrapassar 100%;",
-        "Nos resultados consolidados, o denominador corresponde ao número total de dissertações analisadas nos cinco PPGs.",
-      ]} />
-      <MetSub>6.2 Frequência de aderência direta a cada ODS</MetSub>
+      <Formula
+        rotulo="Aderência direta (%)"
+        num="Nº de dissertações com pelo menos uma relação direta"
+        den="Nº total de dissertações do PPG"
+      />
       <MetBody>
-        <p>
-          Para identificar os ODS com maior representatividade, foi calculada a frequência de dissertações com relações
-          diretas para cada um dos 17 ODS. O percentual foi obtido pela expressão:
-        </p>
+        <p>O mesmo procedimento foi aplicado às dissertações com pelo menos uma relação indireta:</p>
       </MetBody>
-      <Formula rotulo="Aderência direta ao ODS (%)" num="Nº de dissertações diretamente relacionadas ao ODS" den="Nº total de dissertações analisadas" />
+      <Formula
+        rotulo="Aderência indireta (%)"
+        num="Nº de dissertações com pelo menos uma relação indireta"
+        den="Nº total de dissertações do PPG"
+      />
       <MetBody>
         <p>
-          Na análise individual por PPG, foi utilizado o total de dissertações do respectivo programa. Para o panorama
-          institucional, utilizou-se o total de 254 dissertações. Cada dissertação foi contabilizada uma única vez para
-          determinado ODS, ainda que apresentasse relação com mais de uma meta desse mesmo objetivo.
+          O percentual de dissertações sem relação identificada foi calculado considerando os trabalhos sem qualquer
+          associação direta ou indireta aos 17 ODS.
         </p>
         <p>
-          Entretanto, quando uma dissertação apresentou aderência direta a diferentes ODS, cada associação foi
-          contabilizada individualmente. Consequentemente, a soma das frequências ou dos percentuais dos 17 ODS pode
-          ultrapassar o total de dissertações ou 100%, respectivamente.
-        </p>
-      </MetBody>
-      <MetSub>6.3 Comparação entre os PPGs</MetSub>
-      <MetBody>
-        <p>
-          As frequências absolutas e relativas foram organizadas em matrizes comparativas, relacionando os cinco PPGs
-          aos 17 ODS. Esses resultados subsidiaram a elaboração de tabelas e gráficos destinados à identificação dos
-          objetivos mais recorrentes, das diferenças entre os perfis de aderência dos programas e das contribuições
-          predominantes no conjunto da produção científica analisada.
+          Uma dissertação pôde integrar simultaneamente as categorias de aderência direta e indireta, quando associada
+          a diferentes ODS. Portanto, esses percentuais não são mutuamente excludentes e sua soma pode ultrapassar
+          100%. Nos resultados consolidados, o denominador corresponde ao total de 254 dissertações analisadas nos
+          cinco PPGs.
         </p>
       </MetBody>
 
-      {/* 7 */}
-      <MetTitle>7 Análise de concordância entre o Impacto Sociedade e a validação manual</MetTitle>
+      <MetSub>4.2 Frequência de aderência direta a cada ODS</MetSub>
       <MetBody>
         <p>
-          Com a finalidade de verificar a correspondência entre a classificação computacional e a validação qualitativa,
-          foi realizada uma análise de concordância entre os resultados produzidos pelas duas abordagens. A unidade de
-          comparação correspondeu à combinação dissertação × ODS, de modo que cada dissertação apresentou 17
-          possibilidades de classificação, uma para cada objetivo oficial. Considerando as 254 dissertações, foram
-          obtidas:
-        </p>
-        <p className="font-semibold text-foreground">254 dissertações × 17 ODS = 4.318 pares de comparação.</p>
-        <p>Para essa análise, as classificações dos dois métodos foram padronizadas em três categorias:</p>
-      </MetBody>
-      <MetList itens={[
-        "0 — Relação não identificada.",
-        "1 — Aderência direta.",
-        "2 — Aderência indireta.",
-      ]} />
-      <MetBody>
-        <p>
-          Classificações ausentes ou registros incompletos não foram automaticamente interpretados como ausência de
-          aderência. Apenas os pares com informações comparáveis nos dois métodos integraram os respectivos cálculos.
+          Para identificar os ODS com maior representatividade no conjunto de dissertações, calculou-se a frequência de
+          trabalhos com aderência direta a cada um dos 17 objetivos. O percentual correspondente foi obtido pela
+          expressão:
         </p>
       </MetBody>
-      <MetSub>7.1 Concordância simples</MetSub>
+      <Formula
+        rotulo="Aderência direta ao ODS (%)"
+        num="Nº de dissertações diretamente relacionadas ao ODS"
+        den="Nº total de dissertações analisadas"
+      />
       <MetBody>
         <p>
-          A concordância simples corresponde à proporção de classificações coincidentes entre os métodos. Para as
-          relações diretas ou indiretas, consideradas separadamente, foi utilizada a expressão:
+          Na análise por PPG, utilizou-se como denominador o total de dissertações do respectivo programa; no panorama
+          institucional, o total de 254 dissertações. Cada trabalho foi contabilizado uma única vez em determinado ODS,
+          ainda que apresentasse relações com mais de uma meta desse mesmo objetivo.
         </p>
-      </MetBody>
-      <Formula rotulo="Concordância simples (%)" num="Associações positivas identificadas por ambos + Associações negativas identificadas por ambos" den="Total de pares comparáveis" />
-      <MetBody>
         <p>
-          Esse indicador contempla tanto a identificação simultânea de uma associação quanto a ausência simultânea de
-          associação.
-        </p>
-      </MetBody>
-      <MetSub>7.2 Concordância positiva</MetSub>
-      <MetBody>
-        <p>
-          Considerando que grande parte das combinações dissertação–ODS pode não apresentar aderência, foi calculada
-          também a concordância positiva, baseada na proporção de associações identificadas simultaneamente pelos dois
-          métodos em relação àquelas identificadas por pelo menos um deles. Essa abordagem permite avaliar
-          especificamente as associações positivas, evitando que a elevada frequência de classificações negativas
-          produza uma impressão artificial de concordância. Adicionalmente, distribuições desequilibradas entre
-          categorias podem influenciar a interpretação de medidas de concordância corrigidas pelo acaso, como o
-          coeficiente Kappa (Feinstein; Cicchetti, 1990). A expressão utilizada foi:
-        </p>
-      </MetBody>
-      <Formula rotulo="Concordância positiva (%)" num="Associações positivas coincidentes" den="Associações positivas em ambos + Somente software + Somente validação manual" />
-      <MetBody>
-        <p>
-          Esse cálculo corresponde ao índice de similaridade proposto por Jaccard (1901), aplicado às classificações
-          positivas de cada categoria. Sua utilização permite avaliar a correspondência entre as associações
-          efetivamente identificadas, sem que a elevada quantidade de classificações negativas produza uma impressão
-          artificial de concordância.
-        </p>
-      </MetBody>
-      <MetSub>7.3 Concordância geral entre as três categorias</MetSub>
-      <MetBody>
-        <p>
-          Também foi calculada a concordância geral, considerando conjuntamente as três classificações: ausência de
-          relação, aderência direta e aderência indireta.
-        </p>
-      </MetBody>
-      <Formula rotulo="Concordância geral simples (%)" num="Nº de pares com classificação idêntica nos dois métodos" den="Nº total de pares comparáveis" />
-      <MetBody>
-        <p>
-          A concordância geral positiva considerou apenas as coincidências das classes direta e indireta, divididas pelo
-          número de pares em que pelo menos um dos métodos identificou uma associação positiva. Dessa forma, uma
-          classificação direta atribuída pelo software e uma classificação indireta atribuída pela validação manual para
-          o mesmo ODS foram consideradas divergentes na análise geral de três classes.
-        </p>
-      </MetBody>
-      <MetSub>7.4 Coeficiente Kappa de Cohen</MetSub>
-      <MetBody>
-        <p>
-          Como medida estatística complementar, foi utilizado o coeficiente Kappa de Cohen (κ), que permite avaliar a
-          concordância entre dois métodos de classificação categórica, considerando a concordância observada em relação
-          àquela esperada ao acaso (Cohen, 1960; McHugh, 2012). Diferentemente da concordância percentual simples, esse
-          coeficiente incorpora as frequências marginais das categorias analisadas, proporcionando uma medida ajustada
-          de concordância. O coeficiente foi calculado pela expressão:
-        </p>
-      </MetBody>
-      <Formula rotulo="κ" num="P₀ − Pe" den="1 − Pe" kappa />
-      <MetBody>
-        <p>Em que:</p>
-        <p>P₀ corresponde à proporção de concordância observada.</p>
-        <p>Pe corresponde à concordância esperada ao acaso, calculada a partir das proporções marginais das categorias atribuídas pelos dois métodos.</p>
-        <p>
-          O coeficiente Kappa foi calculado para as classificações diretas e indiretas, separadamente, e para a
-          classificação geral em três categorias. Na análise institucional, os resultados foram calculados a partir da
-          consolidação dos pares de comparação dos cinco PPGs, e não por meio da média aritmética simples dos
-          percentuais individuais dos programas. Considerou-se, ainda, que a distribuição desigual das categorias,
-          especialmente diante da possível predominância de classificações sem relação identificada, pode influenciar os
-          valores do coeficiente Kappa, mesmo em situações de elevada concordância observada (Feinstein; Cicchetti,
-          1990). Dessa forma, a interpretação conjunta da concordância simples, da concordância positiva e do
-          coeficiente Kappa permite uma avaliação mais abrangente e consistente das similaridades e divergências entre
-          os métodos, considerando as particularidades da distribuição dos dados analisados (McHugh, 2012).
+          Quando uma dissertação apresentou aderência direta a diferentes ODS, cada associação foi contabilizada no
+          objetivo correspondente. Por essa razão, a soma das frequências ou dos percentuais dos 17 ODS pode superar o
+          número total de dissertações ou 100%, respectivamente.
         </p>
       </MetBody>
 
-      {/* 8 */}
-      <MetTitle>8 Rastreabilidade, atualização, reprodutibilidade e considerações finais</MetTitle>
+      <MetSub>4.3 Comparação entre os Programas de Pós-Graduação</MetSub>
       <MetBody>
         <p>
-          Para assegurar a rastreabilidade dos resultados, as planilhas foram estruturadas de maneira a preservar
-          separadamente as informações bibliográficas, as classificações produzidas pelo software Impacto Sociedade e
-          aquelas estabelecidas pela validação qualitativa manual.
-        </p>
-        <p>
-          A planilha consolidada utiliza fórmulas vinculadas às abas individuais, permitindo recalcular os indicadores
-          quando os registros de origem forem atualizados, dentro dos limites estruturais previstos no arquivo. Os
-          procedimentos quantitativos seguem os princípios de identificação única das dissertações, diferenciação entre
-          aderência direta e indireta, contagem individualizada por ODS e utilização de denominadores explícitos.
-        </p>
-        <p>
-          A disponibilização das classificações por dissertação, acompanhadas dos ODS, das metas correspondentes e das
-          informações bibliográficas, permite verificar as associações utilizadas na construção dos indicadores e
-          reproduzir as frequências e percentuais apresentados.
-        </p>
-        <p>
-          A reprodução integral da etapa computacional depende, adicionalmente, da utilização dos mesmos dados de
-          entrada, da versão e das configurações do software Impacto Sociedade. A reprodução da etapa qualitativa requer
-          acesso aos documentos analisados, aos critérios de classificação e aos registros das justificativas adotadas.
-        </p>
-        <p>
-          Os indicadores apresentados expressam a aderência temática, científica e potencial das dissertações aos ODS,
-          não devendo ser interpretados como comprovação de impacto efetivo das pesquisas sobre os indicadores oficiais
-          de desenvolvimento sustentável.
+          As frequências absolutas e relativas foram organizadas em matrizes comparativas que relacionaram os cinco
+          PPGs aos 17 ODS. Essas informações subsidiaram a elaboração de tabelas e gráficos para identificar os
+          objetivos mais recorrentes, as semelhanças e diferenças entre os perfis de aderência dos programas e as
+          principais relações temáticas observadas na produção científica institucional.
         </p>
       </MetBody>
 
-      {/* Referências */}
+      <MetTitle>5. Rastreabilidade, atualização e reprodutibilidade</MetTitle>
+      <MetBody>
+        <p>
+          Para assegurar a rastreabilidade dos resultados, as planilhas preservaram as informações bibliográficas e os
+          registros de avaliação manual por dissertação, incluindo, os ODS, as metas associadas e as categorias de
+          aderência.
+        </p>
+        <p>
+          A disponibilização das classificações e das informações bibliográficas permite verificar as associações
+          utilizadas na construção dos indicadores e reproduzir as frequências e os percentuais apresentados. As
+          planilhas originais, contendo os dados brutos e os registros das avaliações realizadas, poderão ser
+          disponibilizadas mediante solicitação aos autores. A reprodução da avaliação qualitativa requer acesso aos
+          documentos analisados, aos critérios de classificação e às justificativas que fundamentaram as associações
+          estabelecidas entre as dissertações e os ODS.
+        </p>
+      </MetBody>
+
+      <MetTitle>6. Alcance e interpretação dos indicadores</MetTitle>
+      <MetBody>
+        <p>
+          Os indicadores apresentados expressam relações de aderência temática, científica e potencial das dissertações
+          aos ODS. Assim, não devem ser interpretados, isoladamente, como comprovação de impactos sociais, ambientais
+          ou econômicos efetivamente produzidos pelas pesquisas, nem como demonstração de alterações nos indicadores
+          oficiais de desenvolvimento sustentável.
+        </p>
+      </MetBody>
+
       <MetTitle>Referências</MetTitle>
       <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
-        <li>COHEN, J. A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement</em>, v. 20, n. 1, p. 37–46, 1960. DOI: <Ref href="https://doi.org/10.1177/001316446002000104" /></li>
-        <li>FEINSTEIN, A. R.; CICCHETTI, D. V. High agreement but low kappa: I. The problems of two paradoxes. <em>Journal of Clinical Epidemiology</em>, v. 43, n. 6, p. 543–549, 1990. DOI: <Ref href="https://doi.org/10.1016/0895-4356(90)90158-L" /></li>
-        <li>GOMES JUNIOR, J. C.; CORBARI, S. D.; KNIESS, C. T. et al. Proposed mapping and evaluation model of sustainable development goals in graduate programs in environmental sciences in Brazil. <em>International Journal of Sustainability in Higher Education</em>, v. 24, n. 7, p. 1452–1473, 2023. DOI: <Ref href="https://doi.org/10.1108/IJSHE-07-2022-0230" /></li>
-        <li>IMPACTOSOCIEDADE. ImpactoSociedade: plataforma de análise de aderência aos Objetivos de Desenvolvimento Sustentável. Disponível em: <Ref href="https://impactosociedade.com.br/" />. Acesso em: 22 out. 2026.</li>
-        <li>JACCARD, P. Étude comparative de la distribution florale dans une portion des Alpes et des Jura. <em>Bulletin de la Société Vaudoise des Sciences Naturelles</em>, v. 37, p. 547–579, 1901. DOI: <Ref href="https://doi.org/10.5169/seals-266450" /></li>
-        <li>MCHUGH, M. L. Interrater reliability: the kappa statistic. <em>Biochemia Medica</em>, v. 22, n. 3, p. 276–282, 2012. DOI: <Ref href="https://doi.org/10.11613/BM.2012.031" /></li>
         <li>OPENAI. ChatGPT. Disponível em: <Ref href="https://chatgpt.com/" />. Acesso em: 22 out. 2026.</li>
         <li>ORGANIZAÇÃO DAS NAÇÕES UNIDAS (ONU). <em>Transformando nosso mundo: a Agenda 2030 para o Desenvolvimento Sustentável.</em> Nova York: ONU, 2015. Disponível em: <Ref href="https://sdgs.un.org/2030agenda" />. Acesso em: 22 out. 2026.</li>
       </ul>

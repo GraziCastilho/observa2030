@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, MapPin, Users, User, ExternalLink } from "lucide-react";
+import { CalendarDays, MapPin, Users, User, ExternalLink, Youtube } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import {
@@ -67,6 +67,20 @@ function EventoPage() {
     },
   });
 
+  // Extrai um link do YouTube da descrição para exibi-lo como botão (fora do texto corrido)
+  const youtubeRegex =
+    /(https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=[\w-]+|youtu\.be\/[\w-]+)[^\s]*)/i;
+  let liveUrl: string | null = null;
+  const paragrafos: string[] = [];
+  for (const p of (data?.evento.descricao ?? "").split(/\n+/)) {
+    const m = p.match(youtubeRegex);
+    if (m && !liveUrl) {
+      liveUrl = m[1];
+      continue;
+    }
+    if (p.trim()) paragrafos.push(p);
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <SiteNav />
@@ -120,13 +134,26 @@ function EventoPage() {
               )}
             </div>
 
-            {data.evento.descricao && (
+            {paragrafos.length > 0 && (
               <div className="mt-8 space-y-4">
-                {data.evento.descricao.split(/\n+/).map((p, i) => (
+                {paragrafos.map((p, i) => (
                   <p key={i} className="leading-relaxed text-justify text-foreground">
                     {p}
                   </p>
                 ))}
+              </div>
+            )}
+
+            {liveUrl && (
+              <div className="mt-8">
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
+                >
+                  <Youtube className="h-5 w-5" /> Assista à Live
+                </a>
               </div>
             )}
 
